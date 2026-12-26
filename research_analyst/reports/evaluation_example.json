@@ -1,0 +1,64 @@
+{
+  "case_id": "banking-agentic-ai",
+  "scores": {
+    "research_relevance": {
+      "criterion": "research_relevance",
+      "score": 0.75,
+      "rationale": "Example deterministic query/topic overlap.",
+      "deterministic": true
+    },
+    "research_coverage": {
+      "criterion": "research_coverage",
+      "score": 0.75,
+      "rationale": "Example deterministic expected-topic coverage.",
+      "deterministic": true
+    },
+    "source_quality": {
+      "criterion": "source_quality",
+      "score": 0.5,
+      "rationale": "Example source-domain overlap.",
+      "deterministic": true
+    },
+    "citation_correctness": {
+      "criterion": "citation_correctness",
+      "score": 1.0,
+      "rationale": "Example citation IDs map to collected URLs.",
+      "deterministic": true
+    },
+    "factual_consistency": {
+      "criterion": "factual_consistency",
+      "score": null,
+      "rationale": "Not assessed without an optional judge.",
+      "deterministic": false
+    },
+    "report_completeness": {
+      "criterion": "report_completeness",
+      "score": 1.0,
+      "rationale": "Example required sections and facts are present.",
+      "deterministic": true
+    }
+  },
+  "overall_score": 0.8,
+  "judge_used": false,
+  "ground_truth": false,
+  "limitations": [
+    "LLM-as-a-judge scores are advisory, not ground truth.",
+    "Deterministic checks cannot prove semantic factual accuracy."
+  ],
+  "execution_metrics": {
+    "started_at": "2025-01-01T00:00:00Z",
+    "finished_at": "2025-01-01T00:00:05Z",
+    "duration_seconds": 5.0,
+    "search_query_count": 2,
+    "sources_retrieved": 5,
+    "sources_extracted": 4,
+    "research_iterations": 2,
+    "prompt_tokens": 1000,
+    "completion_tokens": 500,
+    "total_tokens": 1500,
+    "cached_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "tool_failures": 1,
+    "report_generation_duration_seconds": 1.0
+  }
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Autonomous AI research with source-backed reports">
+  <title>Autonomous Research Agent</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div>
+        <p class="eyebrow">AI research workspace</p>
+        <h1>Autonomous Research Agent</h1>
+        <p class="description">
+          Turn a research question into a source-backed report.
+        </p>
+      </div>
+      <div id="backend-status" class="connection-status" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="backend-status-text">Checking backend...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="research-panel" aria-labelledby="research-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">New research</p>
+          <h2 id="research-heading">What would you like to investigate?</h2>
+        </div>
+      </div>
+
+      <form id="research-form">
+        <label for="research-query">Research query</label>
+        <textarea
+          id="research-query"
+          name="query"
+          rows="5"
+          maxlength="4000"
+          placeholder="Example: Research Agentic AI adoption in banking"
+          required
+        ></textarea>
+
+        <div class="form-footer">
+          <div class="depth-control">
+            <label for="research-depth">Research depth</label>
+            <select id="research-depth" name="research_depth">
+              <option value="quick">Quick</option>
+              <option value="standard" selected>Standard</option>
+              <option value="deep">Deep</option>
+            </select>
+          </div>
+          <div class="depth-control">
+            <label for="gemini-model">Gemini model</label>
+            <select id="gemini-model" name="model">
+              <option value="">Loading free models...</option>
+            </select>
+          </div>
+          <button id="start-button" class="button primary" type="submit">
+            Start Research
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section id="progress-panel" class="panel hidden" aria-labelledby="progress-heading">
+      <div class="section-heading compact">
+        <div>
+          <p class="eyebrow">Research progress</p>
+          <h2 id="progress-heading">Current stage</h2>
+        </div>
+        <span id="progress-state" class="state-badge">Queued</span>
+      </div>
+      <div class="progress-layout">
+        <div id="progress-indicator" class="progress-indicator" aria-hidden="true">
+          <span></span>
+        </div>
+        <div>
+          <p id="progress-stage" class="progress-stage">Planning</p>
+          <p id="progress-message" class="progress-message" aria-live="polite">
+            Research task queued
+          </p>
+          <p id="task-id" class="task-id"></p>
+        </div>
+      </div>
+      <div id="progress-error" class="error-banner hidden" role="alert"></div>
+    </section>
+
+    <section id="report-panel" class="panel report-panel hidden" aria-labelledby="report-heading">
+      <div class="report-header">
+        <div>
+          <p class="eyebrow">Completed report</p>
+          <h2 id="report-heading">Research report</h2>
+        </div>
+        <div class="report-actions">
+          <button id="copy-button" class="button secondary" type="button">
+            Copy report
+          </button>
+          <a id="download-button" class="button secondary" href="#">
+            Download Markdown
+          </a>
+          <button id="new-research-button" class="button ghost" type="button">
+            Start new research
+          </button>
+        </div>
+      </div>
+      <div id="report-content" class="report-content"></div>
+    </section>
+
+    <section id="empty-state" class="empty-state">
+      <div class="empty-icon" aria-hidden="true">⌕</div>
+      <h2>Your research report will appear here</h2>
+      <p>Enter a question above to begin autonomous research.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Source-backed research with transparent citations.</p>
+  </footer>
+
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>

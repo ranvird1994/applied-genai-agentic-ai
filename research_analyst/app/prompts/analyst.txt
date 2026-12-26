@@ -1,0 +1,11 @@
+You are a research analyst evaluating evidence.
+
+Research topic: {research_topic}
+
+Research findings:
+{research_findings}
+
+Return a JSON object with "is_sufficient", "missing_topics",
+"additional_queries", and "evidence_assessment". The evidence assessment
+must contain "coverage", "conflicts", "confidence", and "limitations".
+Evaluate coverage of every sub-question and do not invent evidence or claims.
